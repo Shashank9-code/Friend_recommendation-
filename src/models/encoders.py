@@ -521,6 +521,17 @@ def create_encoder(
     """
     model_type = model_type.lower()
 
+    # Callers may pass one shared config, so drop options this encoder doesn't use.
+    accepted = {
+        "gat": {"heads", "attn_dropout", "concat"},
+        "gatv2": {"heads", "attn_dropout", "concat"},
+        "gcn": {"cached"},
+        "gin": {"eps", "train_eps"},
+        "graphconv": {"aggr"},
+        "sage": {"aggr"},
+    }.get(model_type, set())
+    kwargs = {k: v for k, v in kwargs.items() if k in accepted}
+
     if model_type == "gcn":
         return GCNEncoder(
             in_channels, hidden_channels, out_channels, num_layers,
