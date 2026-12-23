@@ -137,7 +137,7 @@ class MetricLogger:
 
         # JSON log
         with open(self.json_log_path, "a") as f:
-            f.write(json.dumps(prefixed_metrics) + "\n")
+            f.write(json.dumps(prefixed_metrics, default=float) + "\n")
 
         # W&B
         if self.use_wandb and self.wandb_run:
